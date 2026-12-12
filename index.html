@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Check password strength for length, complexity, and common patterns. Runs locally in your browser." />
+    <title>Password Strength Checker</title>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <p class="eyebrow">Security utility</p>
+        <h1>Password Strength Checker</h1>
+        <p class="subtitle">
+          Check a password for length, character variety, and common patterns.
+          Analysis runs locally in your browser &mdash; nothing is sent anywhere.
+        </p>
+      </header>
+
+      <main>
+        <section class="card" aria-labelledby="input-heading">
+          <div class="card-header">
+            <h2 id="input-heading">Test a password</h2>
+            <p class="card-sub">Type or paste a password to see instant feedback.</p>
+          </div>
+
+          <label class="field-label" for="password">Password</label>
+          <div class="input-row">
+            <div class="password-wrap">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="off"
+                spellcheck="false"
+                autocapitalize="off"
+                placeholder="Type a password to check..."
+                aria-describedby="privacy-note"
+              />
+              <button type="button" class="toggle-btn" id="toggle" aria-label="Show password" aria-pressed="false">
+                Show
+              </button>
+            </div>
+            <button type="button" class="btn-secondary" id="generate-btn" title="Generate a random strong password">
+              Generate
+            </button>
+          </div>
+          <p class="hint">Tip: a strong password is long, unique, and hard to guess. A passphrase (several random words) also works well.</p>
+
+          <div class="meter-block">
+            <div class="meter-header">
+              <span class="meter-label">Overall strength</span>
+              <span class="strength-text" id="strengthText">Enter a password</span>
+            </div>
+            <div class="meter-track" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Password strength score">
+              <div class="meter-bar" id="meterBar"></div>
+            </div>
+            <div class="score-row">
+              <span id="scoreText">Score: 0 / 100</span>
+              <span id="entropyText">Estimated guess resistance: &mdash;</span>
+            </div>
+          </div>
+
+          <p class="privacy" id="privacy-note">
+            <span class="privacy-icon" aria-hidden="true">&#128274;</span>
+            Your password is not sent anywhere. All checks run locally on this page.
+          </p>
+        </section>
+
+        <div class="grid">
+          <section class="card" aria-labelledby="checks-heading">
+            <div class="card-header">
+              <h2 id="checks-heading">Length &amp; complexity</h2>
+              <p class="card-sub">Basic requirements and recommendations.</p>
+            </div>
+            <ul class="checks" id="checksList" aria-live="polite">
+              <!-- Filled by JS -->
+            </ul>
+          </section>
+
+          <section class="card" aria-labelledby="patterns-heading">
+            <div class="card-header">
+              <h2 id="patterns-heading">Pattern &amp; dictionary checks</h2>
+              <p class="card-sub">Common weaknesses that make passwords easy to guess.</p>
+            </div>
+            <ul class="findings" id="findingsList" aria-live="polite">
+              <li class="finding info">Start typing to see pattern analysis.</li>
+            </ul>
+            <p class="meta" id="patternMeta"></p>
+          </section>
+        </div>
+
+        <section class="card card-muted" aria-labelledby="tips-heading">
+          <h2 id="tips-heading">What makes a good password?</h2>
+          <ul class="tips">
+            <li><strong>Length matters most.</strong> Aim for 12+ characters (16+ is better).</li>
+            <li><strong>Be unique.</strong> Don&rsquo;t reuse passwords across sites.</li>
+            <li><strong>Avoid the obvious.</strong> Names, dates, common words, and keyboard patterns are easy to guess.</li>
+            <li><strong>Use a password manager.</strong> It can generate and store strong, unique passwords for you.</li>
+            <li><strong>Consider a passphrase.</strong> Several unrelated words can be both long and memorable.</li>
+          </ul>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <p>Built with plain HTML, CSS, and JavaScript. No tracking, no network requests.</p>
+        <p class="footer-note">This tool provides heuristic guidance and is not a guarantee of security.</p>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

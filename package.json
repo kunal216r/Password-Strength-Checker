@@ -1,0 +1,24 @@
+{
+  "name": "password-strength-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A small web tool that checks password length, complexity, and common patterns.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "keywords": [
+    "password",
+    "security",
+    "strength-checker",
+    "vanilla-js",
+    "vite"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}
